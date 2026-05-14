@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# wikembed outputs — indexes and databases are large generated files
+*.db
+*.index
+faiss.index
+.done
+
+# Streamlit
+.streamlit/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
