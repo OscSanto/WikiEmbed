@@ -1,0 +1,12 @@
+# Core
+fastembed>=0.3
+faiss-cpu>=1.7
+numpy>=1.24
+requests>=2.31
+tqdm>=4.66
+
+# Optional — uncomment as needed
+# streamlit>=1.32          # Streamlit UI (app.py)
+# ipywidgets>=8.0          # Colab UI (COLAB.ipynb)
+# faiss-gpu>=1.7           # GPU-accelerated FAISS (replaces faiss-cpu)
+# sentence-transformers>=2.7  # PyTorch model fallback for non-fastembed models

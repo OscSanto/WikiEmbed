@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wikembed"
+version = "0.1.0"
+description = "chunks.jsonl → FAISS index · companion embedder for wikichunk"
+requires-python = ">=3.10"
+dependencies = [
+    "fastembed>=0.3",
+    "faiss-cpu>=1.7",
+    "numpy>=1.24",
+    "requests>=2.31",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+streamlit = ["streamlit>=1.32"]
+colab     = ["ipywidgets>=8.0"]
+gpu       = ["faiss-gpu>=1.7"]
+torch     = ["sentence-transformers>=2.7"]
+dev       = ["pytest"]
+
+[project.scripts]
+wikembed = "wikembed.cli:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["wikembed*"]
