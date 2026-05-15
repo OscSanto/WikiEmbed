@@ -19,8 +19,6 @@ import threading
 from pathlib import Path
 from typing import Callable
 
-import numpy as np
-
 from wikembed import db, embed as embed_mod, index as faiss_mod
 from wikembed.models import infer_dim
 
@@ -293,10 +291,23 @@ class EmbedPipeline:
 
         s = db.stats(con)
         s["faiss_total"] = idx.ntotal
+
+        meta = {
+            "model":          self.model_name,
+            "faiss_type":     self.faiss_type,
+            "section_prefix": True,
+        }
+        db.set_run_meta(con, meta)
         con.close()
 
         done_path.write_text(
-            json.dumps({"completed": time.strftime("%Y-%m-%dT%H:%M:%S"), **s}) + "\n"
+            json.dumps({
+                "completed":      time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "model":          self.model_name,
+                "faiss_type":     self.faiss_type,
+                "section_prefix": True,
+                **s,
+            }) + "\n"
         )
 
         self._print_summary(s, time.time() - t0)

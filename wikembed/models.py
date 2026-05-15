@@ -10,7 +10,7 @@ EMBED_MODELS: list[tuple] = [
     (
         "BAAI/bge-base-en-v1.5",
         768, 430, "English",
-        "Higher quality 768-dim output. Needs matching AIIAB config.",
+        "Higher quality 768-dim output. Better recall, 4× larger than bge-small.",
     ),
     (
         "BAAI/bge-large-en-v1.5",

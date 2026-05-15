@@ -147,6 +147,21 @@ def get_chunk(con: sqlite3.Connection, chunk_id: int) -> dict | None:
     }
 
 
+def set_run_meta(con: sqlite3.Connection, meta: dict) -> None:
+    """Persist key/value pairs to the run_meta table."""
+    con.executemany(
+        "INSERT OR REPLACE INTO run_meta (key, value) VALUES (?, ?)",
+        [(k, str(v)) for k, v in meta.items()],
+    )
+    con.commit()
+
+
+def get_run_meta(con: sqlite3.Connection) -> dict:
+    """Return all run_meta entries as a dict."""
+    rows = con.execute("SELECT key, value FROM run_meta").fetchall()
+    return {r[0]: r[1] for r in rows}
+
+
 def stats(con: sqlite3.Connection) -> dict:
     articles = con.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
     chunks   = con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
