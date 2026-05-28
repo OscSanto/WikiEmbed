@@ -284,6 +284,11 @@ class EmbedPipeline:
         print("\nPhase 2 — embedding…", flush=True)
         n_embedded, idx = self._embed(con, idx, idx_path)
 
+        if self._stop.is_set():
+            print("\nStopped early — index is incomplete. Re-run to resume.", flush=True)
+            con.close()
+            return {}
+
         # Phase 3 — FTS
         print("\nPhase 3 — building FTS indexes…", flush=True)
         db.init_fts(con)
